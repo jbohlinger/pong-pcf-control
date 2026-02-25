@@ -1,1 +1,83 @@
-/* PongControl styles */
+.pong-host {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  font-family: 'Courier New', monospace;
+  background: #0a0a0a;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Cover tile */
+.pong-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  transition: opacity 0.3s ease;
+}
+
+.pong-cover img {
+  max-width: 60%;
+  max-height: 50%;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.pong-cover .pong-hint {
+  margin-top: 16px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.pong-cover:hover .pong-hint {
+  color: rgba(255,255,255,0.5);
+}
+
+/* Game canvas */
+.pong-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.pong-canvas.active {
+  display: block;
+}
+
+/* Game over overlay */
+.pong-gameover {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  text-align: center;
+}
+
+.pong-gameover.active {
+  display: flex;
+}
+
+.pong-gameover h2 {
+  font-size: 2em;
+  margin: 0 0 8px;
+  color: #e8c84a;
+}
+
+.pong-gameover p {
+  font-size: 0.85em;
+  color: rgba(255,255,255,0.6);
+  margin: 4px 0;
+}
